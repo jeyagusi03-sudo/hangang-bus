@@ -390,6 +390,32 @@ html.hs-on,html.hs-on body{background:#b9519f url(wall.jpg) center/cover no-repe
 #hs-bar::after{content:"";position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);opacity:.55}
 
 .phone{padding-top:env(safe-area-inset-top,0px)}
+
+/* ── 데스크탑(노트북) 버전: 폭 1000px 이상 ── */
+@media (min-width:1000px){
+html.desk,html.desk body{background:#0E2240!important}
+.stage{align-items:stretch;justify-content:stretch}
+.phone{width:100%;height:100%;max-width:none;border-radius:0;box-shadow:none;display:grid;grid-template-columns:230px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding-top:0}
+.bg{z-index:0}
+.top{grid-column:2;grid-row:1;padding:18px 40px 8px;max-width:1180px;width:100%;margin:0 auto}
+.screen{grid-column:2;grid-row:2;min-height:0}
+.tabs{grid-column:1;grid-row:1 / span 2;position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;transform:none!important;width:auto!important;max-width:none!important;flex-direction:column;align-items:stretch;gap:6px;margin:18px 0 18px 18px;border-radius:30px!important;padding:14px 10px!important;justify-content:flex-start}
+.tab{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;padding:0 18px;min-height:52px;font-size:1em;border-radius:20px}
+.pad{max-width:1180px;margin:0 auto;padding:6px 40px 60px;display:block;column-count:2;column-gap:20px}
+.pad>*{margin:0 0 18px;min-width:0;break-inside:avoid;-webkit-column-break-inside:avoid}
+.pad>.card:first-child{column-span:all}
+.pad>*:not(.card):not(.grid2):not(.pillcard):not([class*=card]){break-after:avoid}
+.tab span:last-child{display:inline!important}
+.tab.main{flex-direction:row!important;gap:10px!important;padding:0 14px!important;justify-content:flex-start!important}
+.tab.main .ico{flex:none!important;margin:0!important;width:36px!important;height:36px!important}
+.tab .ico{background:transparent!important;color:inherit!important;width:34px}
+.tab.main .ico{background:linear-gradient(135deg,#FFA25A,#FF6A2B)!important;color:#fff!important;width:44px;height:44px;margin-top:0;border:0}
+.tab.on .ico{color:var(--onacc)!important}
+.toast{bottom:40px}
+#hs,#hs-bar,#hs-splash{display:none!important}
+.sheet-wrap{justify-content:center;align-items:center}
+.sheet{max-width:560px;border-radius:30px}
+}
 </style>
 
 <div class="stage">
@@ -2469,4 +2495,5 @@ buildStars();buildRain();render();
 })();
 </script>
 
+<script>(function(){var m=window.matchMedia('(min-width:1000px)');function on(){if(!m.matches)return;var d=document.documentElement;d.classList.add('desk');d.classList.remove('hs-on');var hs=document.getElementById('hs');if(hs)hs.hidden=true;['top','screen','tabs'].forEach(function(id){var e=document.getElementById(id);if(!e)return;e.removeAttribute('inert');if(!e._mo){e._mo=new MutationObserver(function(){if(m.matches&&e.hasAttribute('inert'))e.removeAttribute('inert')});e._mo.observe(e,{attributes:true,attributeFilter:['inert']})}})}on();if(m.addEventListener)m.addEventListener('change',on)})();</script>
 </body></html>
